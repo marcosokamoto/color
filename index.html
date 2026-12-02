@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="COLOR — selecione cores e consulte seus valores HEX, RGB e HSL.">
+    <title>COLOR 1.0 | Seletor de Cores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <header class="header">
+            <a class="brand" href="#" aria-label="COLOR - Página inicial">
+                <span class="brand-name">COLOR</span>
+                <span class="brand-version">1.0</span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="intro">
+                <span class="eyebrow">SELETOR DE CORES</span>
+                <h1>Encontre sua <span>cor ideal.</span></h1>
+                <p>Selecione uma cor, consulte seus códigos e utilize o formato que precisar.</p>
+            </section>
+
+            <section class="workspace" aria-label="Ferramenta de seleção de cores">
+
+                <article class="color-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Selecionar cor</h2>
+                            <p>Escolha uma cor visualmente ou informe seu código HEX.</p>
+                        </div>
+                    </div>
+
+                    <div class="color-preview" id="colorPreview">
+                        <span class="preview-label">PRÉ-VISUALIZAÇÃO</span>
+                    </div>
+
+                    <div class="color-picker-area">
+                        <label for="colorPicker">Seletor visual</label>
+                        <div class="picker-control">
+                            <input
+                                type="color"
+                                id="colorPicker"
+                                value="#7041c7"
+                                aria-label="Selecionar uma cor"
+                            >
+                            <span>Escolha uma cor no seletor</span>
+                        </div>
+                    </div>
+
+                    <form id="hexForm" class="hex-form">
+                        <div class="field-group">
+                            <label for="hexInput">Código HEX</label>
+                            <div class="hex-input-row">
+                                <input
+                                    type="text"
+                                    id="hexInput"
+                                    value="#7041C7"
+                                    placeholder="#7041C7"
+                                    maxlength="7"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    aria-describedby="hexHelp hexError"
+                                >
+                                <button class="apply-button" type="submit">
+                                    Aplicar
+                                </button>
+                            </div>
+                            <span class="field-help" id="hexHelp">
+                                Informe um código com 6 caracteres após o #.
+                            </span>
+                            <span class="field-error" id="hexError" role="alert" hidden></span>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="values-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Valores da cor</h2>
+                            <p>Consulte e copie os diferentes formatos.</p>
+                        </div>
+                    </div>
+
+                    <div class="value-list">
+
+                        <div class="value-item">
+                            <div class="value-info">
+                                <span class="value-label">HEX</span>
+                                <strong id="hexValue">#7041C7</strong>
+                            </div>
+                            <button
+                                class="copy-button"
+                                type="button"
+                                data-copy="hexValue"
+                                aria-label="Copiar código HEX"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                                    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                                </svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-info">
+                                <span class="value-label">RGB</span>
+                                <strong id="rgbValue">rgb(112, 65, 199)</strong>
+                            </div>
+                            <button
+                                class="copy-button"
+                                type="button"
+                                data-copy="rgbValue"
+                                aria-label="Copiar código RGB"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                                    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                                </svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-info">
+                                <span class="value-label">HSL</span>
+                                <strong id="hslValue">hsl(263, 54%, 52%)</strong>
+                            </div>
+                            <button
+                                class="copy-button"
+                                type="button"
+                                data-copy="hslValue"
+                                aria-label="Copiar código HSL"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                                    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                                </svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+                </article>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>COLOR 1.0</span>
+            <span>Simples assim.</span>
+        </footer>
+
+    </div>
+</body>
+</html>
