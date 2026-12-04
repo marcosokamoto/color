@@ -50,9 +50,14 @@ function setTheme(theme) {
 
     themeToggle.setAttribute("aria-pressed", String(isLight));
 
-    document
-        .querySelector('meta[name="theme-color"]')
-        .setAttribute("content", isLight ? "#f5f6fa" : "#0b0d12");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    if (themeColor) {
+        themeColor.setAttribute(
+            "content",
+            isLight ? "#f5f7f8" : "#0b1014"
+        );
+    }
 }
 
 themeToggle.addEventListener("click", () => {
@@ -234,4 +239,4 @@ copyButtons.forEach((button) => {
 
 /* Inicialização */
 setTheme("dark");
-updateColor("#7041C7");
+updateColor("#32B8A5");
